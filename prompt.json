@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "student_id": "2024137020",
+    "name": "이수빈",
+    "course": "AI콘텐츠 × 바이브코딩 연계",
+    "assignment": "중간고사 대체과제 - 3D Web 디오라마 씬",
+    "date": "2026-10-28",
+    "tools": ["Claude", "three.js (WebGL)"],
+    "target_reference": "https://studio-penumbra.com/diorama-island/"
+  },
+
+  "concept": {
+    "title_ko": "달빛 찻집 디오라마",
+    "title_jp": "月見茶屋 (츠키미 차야)",
+    "one_line": "연못 위에 지어진 2층 일본식 찻집과 아치형 다리, 등불, 음식과 꽃이 있는 아늑한 미니어처 디오라마",
+    "mood": ["아늑함", "따뜻한 등불", "고요한 밤 연못", "봄(벚꽃)과 가을(단풍)이 공존하는 정원"],
+    "why_not_sea": "바다·섬·등대 대신 '연못 + 찻집'으로 바꿔 디오라마 구조(받침 위의 작은 세계)는 유지하고 주제를 일본풍으로 변경"
+  },
+
+  "reference_images": [
+    {
+      "file": "reference_wooden_puzzle.png",
+      "use": "구도와 분위기 참고",
+      "keep": ["2층 목조 건물", "연못 위로 뻗은 툇마루와 기둥", "처마 밑 종이등", "아치형 다리", "빛나는 연꽃 등", "바위와 이끼", "평평한 받침 위 디오라마 구도"],
+      "change": ["중국풍 → 일본풍 (기와 지붕 곡선, 장지문, 노렌, 석등, 빨간 우산)", "음식·꽃 디테일 추가", "밤/낮 전환 추가"]
+    }
+  ],
+
+  "prompts": [
+    {
+      "step": 1,
+      "stage": "2D 이미지 생성 (컨셉 아트)",
+      "goal": "머릿속 이미지를 먼저 그림으로 확인하기",
+      "prompt_en": "Isometric miniature diorama of a two-story Japanese wooden teahouse built over a small koi pond, on a flat octagonal stone base. Curved dark-grey kawara tile roofs with upturned eaves, glowing shoji paper walls, red paper chochin lanterns hanging under the eaves, a vermilion arched taiko bridge across the pond, stone toro lanterns, floating glowing lotus lights and lily pads, moss-covered rocks. A pink cherry blossom tree and a red maple tree, bamboo grove, blue and purple hydrangeas, irises at the water's edge. Small low tables with dango, sushi, ramen bowls with steam, onigiri and a teapot; a red nodate-gasa parasol over a red felt bench. Night scene, warm lantern light against deep blue sky, soft bloom, tilt-shift, cozy, highly detailed, 3D render style.",
+      "prompt_ko_note": "물체(건물·연못·다리) → 재질(기와·장지문·이끼) → 디테일(음식·꽃) → 조명(밤, 등불) → 스타일(아이소메트릭, 틸트시프트) 순서로 적음",
+      "negative": "no ocean, no lighthouse, no people, no text, no Chinese-style ornaments, not cluttered, not photorealistic city"
+    },
+    {
+      "step": 2,
+      "stage": "3D Web Scene 생성",
+      "goal": "2D 컨셉을 브라우저에서 돌려볼 수 있는 3D 씬으로 만들기",
+      "prompt_en": "Build a single self-contained HTML file using three.js (WebGL) that renders an interactive 3D miniature diorama, similar in presentation to a floating diorama island viewer. Scene: an irregular octagonal stone base (flagstone top, layered earth sides, dark wooden plinth) with a recessed koi pond in the front half. Behind the pond: a two-story Japanese wooden teahouse (tatami floors, shoji walls that glow at night, curved hip-and-gable tile roofs with upturned corners, a blue noren curtain), a wooden veranda on stilts over the water, a small open pavilion with a pyramid roof on the left, and a vermilion arched taiko bridge crossing the pond. Details: hanging red chochin lanterns, three stone toro lanterns, lily pads, pink and glowing lotus flowers, 6 swimming koi, moss rocks, cherry blossom tree, red maple, bamboo, hydrangeas, irises, grass and wildflowers. Food on low lacquer tables: dango skewers, sushi, ramen with egg and naruto plus rising steam, onigiri, mochi, bento, sake set, teapot and cups; a red parasol over a red felt mat. Water: custom shader with animated ripples, caustics, fresnel sky reflection and warm lantern reflections. Lighting: day / sunset / night presets with smooth transition (sun or moon light, hemisphere light, point lights in lanterns, emissive paper, stars and moon at night). Post-processing: bloom + ACES tone mapping + vignette. Effects: falling cherry petals, fireflies at night. UI panel in Korean: time of day buttons and slider, auto time cycle, quality (low/medium/high: pixel ratio, shadows, bloom), sliders for bloom, lantern brightness, exposure, saturation, fog, wave strength, water tint swatches, toggles for petals/fireflies/koi/steam, camera presets (overview, food close-up, pond, teahouse), auto-rotate, hide UI for screenshots. Mouse drag to orbit, wheel/pinch to zoom, right-drag to pan.",
+      "prompt_ko_note": "목표(무엇을) → 구성 요소(어디에 무엇이) → 움직임/효과 → 조명/후처리 → 조작 UI 순서로 나눠서 적음. 조절하고 싶은 값(블룸, 노출, 화질)을 이름으로 직접 적어야 슬라이더가 생김"
+    }
+  ],
+
+  "revisions": [
+    {
+      "round": 1,
+      "problem": "지붕이 평평한 피라미드처럼 보여 일본풍 느낌이 약함",
+      "prompt_en": "Make the roofs concave (shallow near the eaves, steeper near the ridge) and lift the four corners of the eaves upward. Add a ridge cap and end tiles.",
+      "learned_terms": ["처마(eaves)", "용마루(ridge)", "오목한 곡선(concave curve)"]
+    },
+    {
+      "round": 2,
+      "problem": "밤인데 등불이 밝지 않고 연못이 그냥 어두운 판처럼 보임",
+      "prompt_en": "Increase emissive intensity of lanterns and shoji walls at night and add bloom. Reflect warm lantern glows on the water surface with slight ripple distortion.",
+      "learned_terms": ["emissive (자체 발광)", "bloom (빛 번짐)", "reflection (반사)", "distortion (왜곡)"]
+    },
+    {
+      "round": 3,
+      "problem": "음식이 너무 작아서 전체 화면에서는 안 보임",
+      "prompt_en": "Add a camera preset button that smoothly moves the camera close to the food table on the terrace. Add steam particles rising from the ramen bowls.",
+      "learned_terms": ["camera preset", "particle (입자)", "lerp / smooth transition"]
+    },
+    {
+      "round": 4,
+      "problem": "느린 노트북에서 끊김",
+      "prompt_en": "Add a quality setting: low = pixel ratio 0.75, no shadows, no bloom; medium = pixel ratio up to 1.5, 1024 shadow map; high = pixel ratio up to 2, 2048 soft shadows.",
+      "learned_terms": ["pixel ratio (해상도 배율)", "shadow map (그림자 해상도)", "performance (성능)"]
+    },
+    {
+      "round": 5,
+      "problem": "PPT용 스크린샷에 조절 패널이 같이 찍힘",
+      "prompt_en": "Add a 'hide UI' button and the H key shortcut to hide all panels for clean screenshots.",
+      "learned_terms": ["UI toggle", "keyboard shortcut"]
+    },
+    {
+      "round": 6,
+      "problem": "나무와 실내 퀄리티가 아쉽고, 잉어와 날리는 벚꽃잎의 디테일이 부족함 (꽃잎이 네모로 보임)",
+      "prompt_en": "Improve detail: (1) Trees - generate recursive branching with tapered limbs, dense foliage clusters at branch tips with darker inner shading, five-petal blossom instances on the cherry trees, cloud-pruned pads on the pine, fallen petals on the ground and drifting on the pond. (2) Interior - individual tatami mats, wooden ceiling with battens, painted fusuma sliding doors, a tokonoma alcove with a hanging scroll and ikebana, an irori hearth with glowing embers and a hanging iron kettle, andon paper floor lamps, a staggered tea shelf, and a gold folding screen upstairs. (3) Koi - lathe-shaped body split into front and rear segments that sway, forked translucent tail, dorsal and pectoral fins, eyes and whiskers, scale texture and real varieties (kohaku, sanke, showa, ogon, asagi, chagoi, tancho). (4) Falling petals - replace square planes with a notched heart-shaped sakura petal geometry, slightly cupped, with a pink-to-white gradient, fluttering as they fall.",
+      "learned_terms": ["recursive branching (재귀 가지)", "taper (끝으로 갈수록 가늘게)", "instancing (같은 모양 대량 복제)", "vertex color (꼭짓점 색)", "lathe (회전체)", "도코노마 / 이로리 / 안돈 / 후스마"]
+    },
+    {
+      "round": 7,
+      "problem": "화면이 검게 나오고 콘솔에 'Cannot access H before initialization' 오류. 풀이 받침 밖으로 튀어나오고, 풀과 꽃이 단순한 도형으로 보임",
+      "prompt_en": "The scene is black and the console shows: Uncaught ReferenceError: Cannot access 'H' before initialization. Fix it. Also grass is sticking out past the edge of the base: only place grass and flowers inside the base outline, away from the pond, buildings, decks and bridge. Replace cone grass with tufts of curved tapered blades (dark at the root, light at the tip). Replace sphere flowers with stems plus five-petal heads and a colored center, rebuild hydrangeas as leaf bushes with domes of tiny four-petal florets, and give irises sword-shaped leaves with three falling and three standing petals.",
+      "learned_terms": ["console error (콘솔 오류)", "ReferenceError (변수를 만들기 전에 사용)", "bounds / outline check (테두리 안쪽 검사)", "tuft (풀 포기)", "floret (작은 꽃)"],
+      "tip_ko": "오류가 나면 콘솔 빨간 글씨를 그대로 복사해서 프롬프트에 붙이면 AI가 훨씬 빨리 원인을 찾는다"
+    },
+    {
+      "round": 8,
+      "problem": "벚나무가 분홍색 공 덩어리처럼 보이고 잎이 듬성듬성함. 연꽃이 단순함. 디딤돌·떨어지는 꽃잎이 디오라마 밖으로 나감. 전체적으로 장난감 같음",
+      "prompt_en": "Make the whole scene more realistic. Trees: use alpha-tested foliage cards (hand-painted textures of dense sakura blossoms, maple leaves, and pine needle clusters) placed by the thousands around each branch tip, facing outward, with darker cards inside and a dark core mass to fill gaps; add bark textures and shadow-casting cutouts. Lotus: veined lily-pad texture with a notch and slightly curled wavy rim, bowl-shaped leaves standing above the water on stems, flowers made of three layered rings of pointed cupped petals with a cream-to-pink gradient, a seed pod and stamens, plus closed buds. Keep everything inside the diorama base: move stepping stones, rocks, plants and lanterns that cross the edge, and spawn falling petals only above the base. Tone down the daytime water color and add rib detail to the red parasol.",
+      "learned_terms": ["foliage card / billboard (잎 카드)", "alpha test (투명 부분 잘라내기)", "cutout shadow (잘라낸 모양대로 그림자)", "rim (가장자리)", "seed pod / stamen (연밥 / 수술)", "spawn area (생성 범위)"]
+    },
+    {
+      "round": 9,
+      "problem": "건물 뒤가 비어 있음(울타리 없음). 지붕이 평평하고 디테일이 없음. 대나무 잎이 네모 판자처럼 보임",
+      "prompt_en": "Add a traditional tile-capped earthen wall (suji-bei with white horizontal stripes, wooden posts, stone footing) along the back edges of the base, and low yotsume-gaki bamboo lattice fences with black rope ties on the side edges. Make the roofs taller and steeper with a stronger concave sweep and sharply upturned corners; add real tile ridges in the geometry, round tile ends along the eaves, a wooden fascia, exposed rafters under the eaves, hip ridges on all four corners, a stacked main ridge with onigawara end tiles, a gold finial on the pyramid roof, and bracket blocks on top of the posts. Rebuild the bamboo grove with textured culms, node rings, thin branches in the upper half, fans of drooping lance-shaped leaves at branch tips, bamboo shoots and fallen leaves.",
+      "follow_up": {
+        "round": 10,
+        "problem": "처마 밑 서까래가 지붕 밖과 위로 튀어나와 어색함",
+        "prompt_en": "Remove the exposed rafters under the eaves; keep the other roof details.",
+        "lesson_ko": "디테일을 많이 넣으면 오히려 어색해질 수 있다. 문제가 되는 부분 하나만 정확히 집어서 '이것만 없애줘'라고 하면 나머지는 유지된다"
+      },
+      "learned_terms": ["筋塀 suji-bei (줄무늬 토담)", "四つ目垣 yotsume-gaki (대나무 격자 울타리)", "rafter / 서까래", "hip ridge / 내림마루", "onigawara / 귀면와", "fascia / 처마 끝판", "culm / node (대나무 줄기 / 마디)"]
+    }
+  ],
+
+  "revisions_late": [
+    {
+      "round": 11,
+      "problem": "돌이 구겨진 종이처럼 보이고, 연못 바닥 자갈이 물 위에 뜬 흰 조각처럼 보임. 지붕이 지점토처럼 매끈하고 한 덩어리 같음. 툇마루 가장자리가 지지직거리며 깨짐",
+      "prompt_en": "Rocks look like crumpled paper: replace faceted flat-shaded rocks with smooth noise-displaced stones that have a flat bottom, a stone texture, darker wet color near the water and moss on top (vertex colors). Make pond-bottom pebbles small, round and dark. Roofs look like clay: use a tile texture drawn tile by tile (color variation, overlap shadow, glaze spots), a glossy glazed material, sharper tile ridges, and build the hip ridges and fascia from stacked tile blocks instead of round tubes. Fix the flickering on deck edges (z-fighting): offset overlapping coplanar decks, raise the camera near plane and adjust the shadow bias.",
+      "learned_terms": ["z-fighting (겹친 면이 지지직거림)", "near plane (카메라 가까운 경계)", "shadow acne / bias (그림자 얼룩 / 보정값)", "flat shading vs smooth shading", "displacement (표면을 울퉁불퉁하게)", "glaze (유약 광택)"]
+    },
+    {
+      "round": 12,
+      "problem": "지붕은 퀄리티가 높은데 나무 바닥, 다다미, 석등, 바닥 같은 다른 부분은 텍스처가 없어 밋밋함",
+      "prompt_en": "Match the texture quality of the roof everywhere else. Wood decks: high-resolution plank texture with per-plank color, wavy grain, knots, staggered butt joints, nail heads and dark gaps between planks. Posts and beams: vertical-grain timber textures. Use world-scaled UVs on boxes so textures keep the same scale instead of stretching. Tatami: woven rush texture with weft lines, color blotches and dark patterned heri borders on the long sides, oriented along each mat. Ground: raked white gravel (karesansui) with fine pebbles and rake lines. Stone lanterns: speckled granite texture with moss and dirt, smooth shading.",
+      "learned_terms": ["UV / world-scaled UV (텍스처 좌표 / 실제 크기 맞춤)", "texture resolution (텍스처 해상도)", "wood grain / knot / butt joint (나뭇결 / 옹이 / 이음새)", "heri (다다미 테두리 천)", "karesansui (갈퀴 자국 낸 자갈 정원)", "granite (화강암)"],
+      "lesson_ko": "한 부분만 퀄리티가 높으면 오히려 나머지가 더 허전해 보인다. '지붕만큼' 처럼 기준이 되는 부분을 말해주면 전체 퀄리티를 맞추기 쉽다"
+    },
+    {
+      "round": 13,
+      "problem": "다다미방 안의 화로가 뭔지 알아볼 수 없고 지지직거림. 블록이 겹친 곳, 특히 난간과 울타리가 심하게 지지직거림",
+      "prompt_en": "The irori hearth is unreadable and flickers: rebuild it as a sunken hearth with four separate lacquered frame boards, an ash bed lower than the frame with raked rings, charcoal sticks with glowing ends, an iron trivet, a jizai-kagi (bamboo pole, wooden fish lever, iron hook, rope to the ceiling), a dotted arare iron kettle and fish skewers stuck in the ash. Fix z-fighting everywhere: remove duplicate corner posts where railings meet, stop rail bars short of the posts and offset their heights per direction, shorten the wall segments so they don't overlap at joints, separate the bamboo fence slats and rails, and give every box a tiny size/height difference so no two faces sit on exactly the same plane.",
+      "learned_terms": ["囲炉裏 irori (바닥 화로)", "自在鉤 jizai-kagi (높이 조절 걸이)", "五徳 gotoku (삼발이)", "coplanar faces (같은 평면에 겹친 면)", "duplicate geometry (중복된 모델)"],
+      "lesson_ko": "지지직거림은 대부분 같은 자리에 똑같은 면이 두 개 겹친 것이 원인이다. 어디가 깜빡이는지 캡처해서 보여주면 원인을 찾기 쉽다"
+    },
+    {
+      "round": 14,
+      "problem": "우산 안쪽에 흰 선이 떠 보임. 방석이 네모 블록 같음. 빨간 매트가 판자 같음. 음식 상에 텍스처가 없음",
+      "prompt_en": "Remove the white wireframe under the parasol and replace it with real bamboo ribs from the top to the rim, stretcher struts from a runner on the pole, and colored thread rings. Make the zabuton cushions soft and puffy with thin rounded edges, an asanoha-patterned fabric texture in a few purple tones, and a small tassel knot in the center. Make the red hi-mosen mat a thin wool felt sheet with fiber texture and slight unevenness. Give the low tables a glossy urushi lacquer finish (clearcoat) with faint wood grain showing through, worn darker edges, a black lacquer rim, gold maple-leaf maki-e accents, an apron and feet.",
+      "learned_terms": ["wireframe (선만 그리기)", "ribs / stretchers (우산살 / 받침살)", "zabuton (방석)", "asanoha (삼베잎 무늬)", "hi-mosen (빨간 모전)", "urushi / clearcoat (옻칠 / 투명 코팅)", "maki-e (금가루 칠 무늬)"]
+    }
+  ],
+  "final_features": [
+    "낮 · 노을 · 밤 버튼과 시간 슬라이더, 시간 자동 흐름",
+    "화질 3단계 (낮음 / 보통 / 높음)",
+    "빛 번짐, 등불 밝기, 노출, 채도, 안개, 물결 세기 슬라이더",
+    "물 색조 4가지 (옥빛, 에메랄드, 쪽빛, 벚꽃빛)",
+    "벚꽃잎 · 반딧불 · 잉어 · 음식 김 켜고 끄기",
+    "카메라 프리셋 (전체 / 음식 / 연못 / 찻집), 자동 회전, UI 숨기기",
+    "가지가 갈라지는 벚나무·단풍나무·소나무, 땅과 연못 위 떨어진 꽃잎",
+    "실내: 다다미, 천장, 그림 미닫이문, 족자·꽃꽂이, 화로와 무쇠 주전자, 종이 바닥등, 금병풍",
+    "무늬와 지느러미가 있는 잉어 8마리 (헤엄칠 때 몸과 꼬리가 흔들림)"
+  ],
+
+  "reflection_ko": "처음에는 '일본풍 디오라마 만들어줘'처럼 짧게 썼더니 결과가 막연했다. 물체·재질·조명·조작 방식을 나눠서 구체적인 용어(처마, emissive, bloom, pixel ratio)로 적을수록 원하는 결과에 가까워졌다. 특히 이미지를 같이 주면 구도와 분위기가 훨씬 정확해졌다."
+}
