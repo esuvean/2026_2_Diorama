@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>달빛 찻집 수정 노트</title>
+<meta name="description" content="달빛 찻집 디오라마에서 무엇을 바꿨는지 설명하는 3장짜리 발표 자료 - 2024137020 이수빈">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Shippori+Mincho:wght@600&display=swap">
+<style>
+/* 레이아웃: 1280×720 무대를 화면에 맞춰 축소. 먹빛 갈색 바탕 + 감빛 주황 포인트, 왼쪽 글 / 오른쪽 전후 비교 */
+:root{
+  --ink:#1f0f0a;        /* 바탕 */
+  --ink-2:#2c1710;      /* 카드 */
+  --line:rgba(243,230,216,.14);
+  --washi:#f3e6d8;      /* 본문 글자 */
+  --washi-dim:rgba(243,230,216,.66);
+  --kaki:#ff8c42;       /* 포인트 */
+  --kaki-soft:rgba(255,140,66,.16);
+  --f-title:"Gowun Batang","Noto Serif KR",serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-jp:"Shippori Mincho","Gowun Batang",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120804;color:var(--washi);font-family:var(--f-body);overflow:hidden}
+.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--ink);border-radius:6px;overflow:hidden;padding:56px 64px 48px;
+  display:none;grid-template-rows:auto 1fr auto;gap:28px}
+.slide.on{display:grid}
+.eyebrow{font-size:15px;letter-spacing:.18em;color:var(--kaki);margin:0 0 10px}
+h1,h2{font-family:var(--f-title);font-weight:700;margin:0;text-wrap:balance;line-height:1.18}
+h1{font-size:58px}
+h2{font-size:40px}
+p{margin:0;line-height:1.6}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--washi-dim);font-variant-numeric:tabular-nums}
+.seal{font-family:var(--f-jp);color:var(--kaki);writing-mode:vertical-rl;letter-spacing:.3em;font-size:16px;border-left:1px solid var(--kaki);padding-left:6px;position:absolute;top:56px;right:64px}
+
+/* 1장 */
+.s1-grid{display:grid;grid-template-columns:1fr 600px;gap:48px;align-items:center;min-height:0}
+.s1-grid .lead{font-size:20px;color:var(--washi-dim);margin-top:18px;max-width:30ch}
+.sum{margin-top:34px;display:grid;gap:14px}
+.sum .row{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.sum .ico{width:44px;height:44px;border-radius:50%;background:var(--kaki-soft);display:grid;place-items:center;color:var(--kaki)}
+.sum b{display:block;font-size:20px;font-family:var(--f-title)}
+.sum span{font-size:16px;color:var(--washi-dim)}
+.hero{position:relative;height:100%;max-height:520px;border-radius:8px;overflow:hidden;background:#d9d4cb}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.link{display:inline-block;margin-top:30px;color:var(--ink);background:var(--kaki);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:16px}
+.link:focus-visible,.nav button:focus-visible{outline:2px solid var(--washi);outline-offset:3px}
+
+/* 2·3장: 왼쪽 설명, 오른쪽 전후 비교 */
+.cmp-grid{display:grid;grid-template-columns:380px 1fr;gap:40px;min-height:0}
+.notes{display:grid;align-content:start;gap:16px;min-height:0}
+.notes h3{font-family:var(--f-title);font-size:20px;margin:0 0 2px;color:var(--washi)}
+.notes p{font-size:16px;color:var(--washi-dim)}
+.notes .item{padding:14px 16px;border-radius:8px;background:var(--ink-2)}
+.notes .item h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kaki);margin:0 10px 3px 0}
+.term{font-size:14px;color:var(--washi-dim);border-top:1px solid var(--line);padding-top:12px}
+.term b{color:var(--kaki);font-weight:400}
+.pair{display:grid;gap:18px;min-height:0}
+.pair.details{grid-template-columns:300px 1fr}
+.pair.floor{grid-template-columns:1fr 1fr}
+.panel{position:relative;border-radius:8px;overflow:hidden;background:#0d0603;min-height:0}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.tag{position:absolute;left:12px;top:12px;z-index:2;font-size:14px;padding:5px 12px;border-radius:999px;background:rgba(18,8,4,.82);color:var(--washi);pointer-events:none}
+.tag.now{background:var(--kaki);color:var(--ink)}
+.tag.now::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin:0 7px 1px 0;animation:blink 1.6s infinite}
+.hint{position:absolute;right:12px;bottom:10px;z-index:2;font-size:13px;color:rgba(243,230,216,.8);background:rgba(18,8,4,.6);padding:4px 10px;border-radius:999px;pointer-events:none}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--washi-dim);font-size:15px}
+@keyframes blink{50%{opacity:.25}}
+
+/* 넘기기 */
+.nav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;z-index:5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav button{font:inherit;font-size:14px;color:var(--washi);background:rgba(44,23,16,.92);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.nav button[aria-current="true"]{background:var(--kaki);color:var(--ink);border-color:var(--kaki)}
+@media (prefers-reduced-motion:reduce){.tag.now::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="viewport">
+<div class="stage" id="stage">
+
+  <!-- 1장: 무엇을 바꿨나 -->
+  <section class="slide on" id="s1" aria-label="1장 무엇을 바꿨나">
+    <div></div>
+    <div class="s1-grid">
+      <div>
+        <p class="eyebrow">月見茶屋 · 디오라마 수정 노트</p>
+        <h1>달빛 찻집,<br>무엇을 바꿨나</h1>
+        <p class="lead">큰 구조는 그대로 두고, 가까이서 볼 때 어색하던 작은 부분을 다듬었어요.</p>
+        <div class="sum">
+          <div class="row">
+            <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14c0-3 3.6-5 8-5s8 2 8 5-3.6 4-8 4-8-1-8-4z"/><path d="M9 6c0-1 1-1.5 1-2.5M13 6c0-1 1-1.5 1-2.5"/></svg></div>
+            <div><b>작은 디테일</b><span>방석, 음식 김, 우산, 빨간 매트, 음식 상</span></div>
+          </div>
+          <div class="row">
+            <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h18M3 15h18"/><path d="M7 9l-2 6M12 9l-1 6M17 9l1 6"/></svg></div>
+            <div><b>바닥 겹침 고치기</b><span>바닥판이 겹쳐 지지직거리던 현상 수정</span></div>
+          </div>
+        </div>
+        <a class="link" href="../" target="_blank" rel="noopener">디오라마 직접 보기 →</a>
+      </div>
+      <div class="hero"><img src="img/hero-day.jpg" alt="낮 시간대의 달빛 찻집 디오라마 전체 모습: 2층 찻집, 연못, 붉은 아치 다리, 벚나무"></div>
+    </div>
+    <div class="foot"><span>AI콘텐츠 × 바이브코딩 · 2024137020 이수빈</span><span>1 / 3</span></div>
+  </section>
+
+  <!-- 2장: 작은 디테일 -->
+  <section class="slide" id="s2" aria-label="2장 작은 디테일">
+    <div>
+      <p class="eyebrow">바꾼 것 하나</p>
+      <h2>가까이서 보이는 작은 디테일</h2>
+    </div>
+    <div class="cmp-grid">
+      <div class="notes">
+        <div class="item"><h3>방석</h3><p>네모난 블록을 가운데가 볼록한 쿠션으로. 삼베잎 무늬와 노란 실 매듭을 넣었어요.</p></div>
+        <div class="item"><h3>음식 김</h3><p>라멘 그릇 위로 김이 천천히 피어오르게 해서 따뜻한 음식이라는 게 보여요.</p></div>
+        <div class="item"><h3>우산 · 매트 · 상</h3><p>우산 안쪽 흰 선을 대나무 살로, 두꺼운 매트를 얇은 펠트 천으로, 상은 옻칠 광택으로.</p></div>
+      </div>
+      <div class="pair details">
+        <div class="panel"><span class="tag">수정 전</span><img src="img/before-details.jpg" alt="수정 전: 우산 안쪽에 흰 선이 보이고 방석이 네모난 블록 모양"></div>
+        <div class="panel" data-live="food"><span class="tag now">지금 · 실시간</span><span class="hint">드래그로 돌려보기</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>달빛 찻집 디오라마 수정 노트</span><span>2 / 3</span></div>
+  </section>
+
+  <!-- 3장: 바닥 겹침 -->
+  <section class="slide" id="s3" aria-label="3장 바닥 겹침 고치기">
+    <div>
+      <p class="eyebrow">바꾼 것 둘</p>
+      <h2>바닥이 겹쳐 지지직거리던 현상</h2>
+    </div>
+    <div class="cmp-grid">
+      <div class="notes">
+        <div class="item"><h3>왜 생겼나</h3><p>바닥판 두 장이 똑같은 높이에 겹쳐 있어서, 컴퓨터가 어느 쪽을 앞에 그릴지 헷갈려 깜빡였어요.</p></div>
+        <div class="item"><h3>어떻게 고쳤나</h3><p>겹친 판 높이를 눈에 안 띌 만큼 조금씩 다르게 하고, 난간 모서리에 두 개씩 겹친 기둥과 울타리 살도 정리했어요.</p></div>
+        <p class="term">이 현상을 3D에서는 <b>z-fighting</b>이라고 불러요. 오류 위치를 캡처해서 보여주니 원인을 빨리 찾을 수 있었어요.</p>
+      </div>
+      <div class="pair floor">
+        <div class="panel"><span class="tag">수정 전</span><img src="img/before-floor.jpg" alt="수정 전: 툇마루 바닥 가장자리에 검은 줄무늬 깨짐이 보임"></div>
+        <div class="panel" data-live="hall"><span class="tag now">지금 · 실시간</span><span class="hint">드래그로 돌려보기</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>달빛 찻집 디오라마 수정 노트</span><span>3 / 3</span></div>
+  </section>
+
+</div>
+</div>
+
+<nav class="nav" aria-label="슬라이드 넘기기">
+  <button id="prev" aria-label="이전 장">←</button>
+  <button data-go="0" aria-current="true">1</button>
+  <button data-go="1">2</button>
+  <button data-go="2">3</button>
+  <button id="next" aria-label="다음 장">→</button>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let cur=0;
+
+  function fit(){const s=Math.min(innerWidth/1280,(innerHeight-56)/720);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  // 실시간 디오라마: 보이는 장에만 띄우고, 같은 사이트라서 안의 카메라 버튼을 대신 눌러 원하는 곳을 보여줌
+  const VIEWS={food:{cam:'food',t:'1'},hall:{cam:'hall',t:'0.5'}};
+  function mount(panel){
+    if(panel.querySelector('iframe'))return;
+    const v=VIEWS[panel.dataset.live];
+    const f=document.createElement('iframe');
+    f.src='../';f.title='실시간 디오라마';f.setAttribute('allow','fullscreen');
+    panel.appendChild(f);
+    f.addEventListener('load',()=>{
+      let n=0;const t=setInterval(()=>{
+        n++;let d;try{d=f.contentDocument;}catch(e){clearInterval(t);return;}
+        const b=d&&d.querySelector('[data-cam="'+v.cam+'"]');
+        if(b&&n>2){
+          const st=d.createElement('style');st.textContent='#panel,#titleBox,#show,#loading{display:none!important}';d.head.appendChild(st);
+          const tb=d.querySelector('[data-t="'+v.t+'"]');if(tb)tb.click();
+          b.click();
+          const sp=d.getElementById('spin');if(sp&&sp.getAttribute('aria-pressed')==='true')sp.click();
+          clearInterval(t);
+        }
+        if(n>60){clearInterval(t);}
+      },250);
+    });
+  }
+  function unmount(panel){const f=panel.querySelector('iframe');if(f)f.remove();}
+
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.querySelectorAll('[data-live]').forEach(p=>k===cur?mount(p):unmount(p));});
+    document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',+b.dataset.go===cur?'true':'false'));
+    history.replaceState(null,'','#s'+(cur+1));
+  }
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  });
+  // 휴대폰: 실시간 화면 밖에서 좌우로 밀어 넘기기
+  let sx=null;
+  addEventListener('touchstart',e=>{if(e.target.closest('iframe'))return;sx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null;});
+
+  function fromHash(){const m=/^#s([1-3])$/.exec(location.hash);show(m?+m[1]-1:0);}
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+</body>
+</html>
