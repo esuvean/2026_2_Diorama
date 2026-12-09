@@ -24,8 +24,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#120804;color:var(--washi);font-family:var(--f-body);overflow:hidden}
-.viewport{position:fixed;inset:0;display:grid;place-items:center}
-.stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{width:1280px;height:720px;position:absolute;left:50%;top:calc(50% - 22px);transform-origin:center center}
 .slide{position:absolute;inset:0;background:var(--ink);border-radius:6px;overflow:hidden;padding:56px 64px 48px;
   display:none;grid-template-rows:auto 1fr auto;gap:28px}
 .slide.on{display:grid}
@@ -166,7 +166,7 @@ p{margin:0;line-height:1.6}
   const stage=document.getElementById('stage');
   let cur=0;
 
-  function fit(){const s=Math.min(innerWidth/1280,(innerHeight-56)/720);stage.style.transform='scale('+s+')';}
+  function fit(){const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;const s=Math.min((W-16)/1280,(H-60)/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
   addEventListener('resize',fit);fit();
 
   // 실시간 디오라마: 보이는 장에만 띄우고, 같은 사이트라서 안의 카메라 버튼을 대신 눌러 원하는 곳을 보여줌
